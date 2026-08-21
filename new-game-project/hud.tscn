@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dvewtmm6d837k"]
+
+[ext_resource type="Script" uid="uid://cg8yakgevo7wv" path="res://hud.gd" id="1_37p78"]
+
+[node name="HUD" type="CanvasLayer" unique_id=176112689]
+script = ExtResource("1_37p78")
+
+[node name="instructions" type="Label" parent="." unique_id=956637013]
+offset_left = 56.0
+offset_top = 64.0
+offset_right = 581.0
+offset_bottom = 87.0
+text = "CLICK TO CAST AND MOUSE DOWN SCROLL WHEEL TO REEL BACK IN"
+
+[node name="tension_bar" type="ProgressBar" parent="." unique_id=1909457661]
+offset_left = 211.0
+offset_top = 446.0
+offset_right = 490.0
+offset_bottom = 473.0

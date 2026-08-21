@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://do8d6ro7xpye0"]
+
+[ext_resource type="Texture2D" uid="uid://dlaiau2yps6qk" path="res://art/fish1.png" id="1_6ik3a"]
+[ext_resource type="Script" uid="uid://ciay31hc5f87d" path="res://fish.gd" id="1_oovoc"]
+[ext_resource type="Texture2D" uid="uid://fuwl4a5uy1d0" path="res://art/fish.png" id="1_xu20i"]
+[ext_resource type="Texture2D" uid="uid://cjdk6oli6hbgp" path="res://art/fish2.png" id="3_oovoc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ng3n0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6ik3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_xu20i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_oovoc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_xu20i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6ik3a"]
+radius = 8.0
+height = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 105.23308
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+radius = 261.00192
+
+[node name="Fish" type="RigidBody2D" unique_id=1553279965]
+gravity_scale = 0.0
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 2.0
+script = ExtResource("1_oovoc")
+metadata/_edit_group_ = true
+
+[node name="fish_avatar" type="AnimatedSprite2D" parent="." unique_id=1840989788]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_ng3n0")
+frame_progress = 0.67874503
+speed_scale = 3.0
+flip_h = true
+
+[node name="fish_collision" type="CollisionShape2D" parent="." unique_id=747788399]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_6ik3a")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=607680733]
+
+[node name="lure_area" type="Area2D" parent="." unique_id=322053068]
+
+[node name="lure_collision" type="CollisionShape2D" parent="lure_area" unique_id=827596272]
+shape = SubResource("CircleShape2D_bhunq")
+
+[node name="flock_area" type="Area2D" parent="." unique_id=1591577795]
+
+[node name="flock_collision" type="CollisionShape2D" parent="flock_area" unique_id=2032194955]
+shape = SubResource("CircleShape2D_riqys")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="area_entered" from="lure_area" to="." method="_on_lure_area_entered"]
+[connection signal="area_exited" from="lure_area" to="." method="_on_lure_area_exited"]
+[connection signal="body_entered" from="lure_area" to="." method="_on_lure_area_body_entered"]
+[connection signal="body_exited" from="lure_area" to="." method="_on_lure_area_body_exited"]

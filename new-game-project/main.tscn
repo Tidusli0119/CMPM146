@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://cljo0h54ukqrs" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://do8d6ro7xpye0" path="res://fish.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dvewtmm6d837k" path="res://hud.tscn" id="3_1bvp3"]
+
+[sub_resource type="Curve2D" id="Curve2D_h2yge"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 704, 0, 0, 0, 0, 0, 704, 512, 0, 0, 0, 0, 0, 512, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=1178518140]
+script = ExtResource("1_0xm2m")
+fish_scene = ExtResource("2_h2yge")
+
+[node name="HUD" parent="." unique_id=176112689 instance=ExtResource("3_1bvp3")]
+
+[node name="Player" parent="." unique_id=1960212359 instance=ExtResource("1_ig7tw")]
+
+[node name="FishTimer" type="Timer" parent="." unique_id=184944414]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1796124312]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1579080565]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1111405221]
+position = Vector2(656, 376)
+
+[node name="FishPath" type="Path2D" parent="." unique_id=1683827236]
+curve = SubResource("Curve2D_h2yge")
+
+[node name="FishSpawnLocation" type="PathFollow2D" parent="FishPath" unique_id=802522080]
+
+[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="timeout" from="FishTimer" to="." method="_on_fish_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

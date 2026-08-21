@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="Script" uid="uid://cjvqm1qwpcrio" path="res://player.gd" id="1_sweqy"]
+[ext_resource type="Texture2D" uid="uid://c006rlfwodlou" path="res://art/bobber1.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://dm61hjhqq7cv6" path="res://art/bobber2.png" id="3_hqtel"]
+[ext_resource type="Script" uid="uid://b7xhuqm2ukwur" path="res://line_2d.gd" id="4_hqtel"]
+[ext_resource type="Texture2D" uid="uid://deb4ap684ov68" path="res://art/fishing_rod.png" id="5_sweqy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hqtel")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
+radius = 6.0
+height = 16.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_riqys"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_sweqy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" type="Area2D" unique_id=1960212359 groups=["bobber"]]
+script = ExtResource("1_sweqy")
+metadata/_edit_group_ = true
+
+[node name="bobber" type="AnimatedSprite2D" parent="." unique_id=225922237 groups=["bobber"]]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"down"
+frame_progress = 0.93547887
+
+[node name="bobber_collision" type="CollisionShape2D" parent="." unique_id=1869290194]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_bhunq")
+
+[node name="fishing_line" type="Line2D" parent="." unique_id=821645154 node_paths=PackedStringArray("target_a", "target_b")]
+width = 2.0
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("4_hqtel")
+target_a = NodePath("../bobber_tip")
+target_b = NodePath("../fishing_rod/rod_tip")
+
+[node name="bobber_tip" type="Node2D" parent="." unique_id=1806886447]
+position = Vector2(5, -11)
+
+[node name="fishing_rod" type="AnimatedSprite2D" parent="." unique_id=2126383338]
+top_level = true
+position = Vector2(677, 307)
+rotation = 0.23212878
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_riqys")
+
+[node name="rod_tip" type="Node2D" parent="fishing_rod" unique_id=1099521568]
+top_level = true
+position = Vector2(641, 71)
+rotation = 2.3561943
+
+[node name="reel_spot" type="Marker2D" parent="." unique_id=163904956]
+position = Vector2(629, 508)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
